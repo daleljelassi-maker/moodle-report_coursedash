@@ -1,0 +1,510 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    @template report_coursedash/dashboard
+
+    Teacher dashboard, organised in sections: overview, engagement, progress,
+    assignments, results, rankings, students to follow, details.
+
+    Example context (json):
+    {"hasstudents": false, "warnings": []}
+}}
+<div id="report-coursedash" class="report-coursedash">
+
+    {{#print}}
+    <div class="cd-print-header">{{printed}}</div>
+    {{/print}}
+
+    {{#hero}}
+    <header class="cd-hero">
+        {{#teachers}}<p class="cd-hero-teacher"><i class="fa fa-chalkboard-user" aria-hidden="true"></i> {{teachers}}</p>{{/teachers}}
+        <h2 class="cd-hero-title">{{title}}</h2>
+        <p class="cd-hero-meta">{{course}} · {{greeting}}{{#hasstudents}} · {{students}}{{/hasstudents}}{{#group}} · {{group}}{{/group}}</p>
+        {{#tograde}}<a href="#cd-grading" class="cd-hero-alert"><i class="fa fa-clipboard-check" aria-hidden="true"></i> {{tograde}}</a>{{/tograde}}
+    </header>
+    {{/hero}}
+
+    <div class="cd-toolbar">
+        {{#groupmenu}}<div class="cd-tool cd-groups">{{{groupmenu}}}</div>{{/groupmenu}}
+        {{#filters}}
+        <form class="cd-tool cd-filters" method="get" action="{{action}}" data-cd-period-form>
+            <input type="hidden" name="id" value="{{courseid}}">
+            <input type="hidden" name="group" value="{{groupid}}">
+            <label for="cd-period" class="mb-0">{{#str}}period, report_coursedash{{/str}}</label>
+            <select id="cd-period" name="period" class="form-select custom-select" data-cd-period>
+                {{#periods}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/periods}}
+            </select>
+            <span class="cd-custom" data-cd-custom {{^iscustom}}hidden{{/iscustom}}>
+                <input type="date" class="form-control" name="from" value="{{from}}" max="{{today}}"
+                       aria-label="{{#str}}filter_from, report_coursedash{{/str}}">
+                <span aria-hidden="true">–</span>
+                <input type="date" class="form-control" name="to" value="{{to}}" max="{{today}}"
+                       aria-label="{{#str}}filter_to, report_coursedash{{/str}}">
+                <button type="submit" class="btn btn-primary">{{#str}}filter_apply, report_coursedash{{/str}}</button>
+            </span>
+            <noscript><button type="submit" class="btn btn-secondary">{{#str}}filter_apply, report_coursedash{{/str}}</button></noscript>
+        </form>
+        {{/filters}}
+        {{#hasstudents}}
+        <div class="cd-toolbar-end">
+            {{#downloadform}}
+            <form class="cd-tool cd-download" method="get" action="{{action}}">
+                {{#params}}<input type="hidden" name="{{name}}" value="{{value}}">{{/params}}
+                <label for="cd-format" class="visually-hidden">{{#str}}download_format, report_coursedash{{/str}}</label>
+                <select id="cd-format" name="download" class="form-select custom-select">
+                    {{#formats}}<option value="{{value}}">{{label}}</option>{{/formats}}
+                </select>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa fa-download" aria-hidden="true"></i> {{#str}}download, report_coursedash{{/str}}
+                </button>
+            </form>
+            {{/downloadform}}
+            <button type="button" class="btn btn-secondary" data-action="cd-print">
+                <i class="fa fa-print" aria-hidden="true"></i> {{#str}}print, report_coursedash{{/str}}
+            </button>
+        </div>
+        {{/hasstudents}}
+    </div>
+
+    {{#warnings}}<div class="alert alert-warning py-2">{{message}}</div>{{/warnings}}
+
+    {{^hasstudents}}
+        <div class="alert alert-info">{{#str}}nostudents, report_coursedash{{/str}}</div>
+    {{/hasstudents}}
+
+    {{#hasstudents}}
+
+    <nav class="cd-nav nav nav-pills" aria-label="{{#str}}sections, report_coursedash{{/str}}">
+        {{#nav}}
+            <a href="#{{id}}" class="nav-link cd-nav-link" style="--cd-c: {{color}};">
+                <span class="cd-nav-num">{{number}}</span><span>{{title}}</span>{{#badge}}<span class="badge bg-danger rounded-pill">{{badge}}</span>{{/badge}}
+            </a>
+        {{/nav}}
+    </nav>
+
+    {{! ========== 1. Overview ========== }}
+    {{#overview}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        {{> report_coursedash/kpis}}
+
+        {{#gender}}
+        <div class="cd-gender">
+            {{#hasdata}}
+            <div class="cd-gender-split">
+                <div class="cd-gender-tiles">
+                    <div class="cd-gender-tile" style="--cd-g: {{girlcolor}};">
+                        <i class="fa fa-venus" aria-hidden="true"></i>
+                        <div>
+                            <div class="cd-gender-count" data-countup="{{girls}}" data-decimals="0">{{girls}}</div>
+                            <div class="cd-gender-label">{{#str}}girls, report_coursedash{{/str}} · {{girlspct}} %</div>
+                        </div>
+                    </div>
+                    <div class="cd-gender-tile" style="--cd-g: {{boycolor}};">
+                        <i class="fa fa-mars" aria-hidden="true"></i>
+                        <div>
+                            <div class="cd-gender-count" data-countup="{{boys}}" data-decimals="0">{{boys}}</div>
+                            <div class="cd-gender-label">{{#str}}boys, report_coursedash{{/str}} · {{boyspct}} %</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cd-split-bar" role="img"
+                     aria-label="{{#str}}girls, report_coursedash{{/str}} {{girlspct}} %, {{#str}}boys, report_coursedash{{/str}} {{boyspct}} %">
+                    <span style="--cd-seg: {{girlcolor}};" data-width="{{girlspct}}"></span>
+                    <span style="--cd-seg: {{boycolor}};" data-width="{{boyspct}}"></span>
+                    {{#hasunknown}}<span class="is-unknown" data-width="{{unknownpct}}"></span>{{/hasunknown}}
+                </div>
+                <p class="cd-note">
+                    {{source}}{{#hasunknown}} {{#str}}gender_unknown_note, report_coursedash, {{unknown}}{{/str}}{{/hasunknown}}
+                </p>
+            </div>
+            <div class="cd-gender-compare">
+                <h4 class="cd-chart-title">{{#str}}gender_compare, report_coursedash{{/str}}</h4>
+                <div class="table-responsive">
+                    <table class="table cd-compare mb-0">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th class="text-end">{{#str}}series_students, report_coursedash{{/str}}</th>
+                                <th class="text-end">{{#str}}status_active, report_coursedash{{/str}}</th>
+                                <th class="text-end">{{#str}}col_completion, report_coursedash{{/str}}</th>
+                                <th class="text-end">{{#str}}col_submission, report_coursedash{{/str}}</th>
+                                <th class="text-end">{{#str}}kpi_avggrade, report_coursedash{{/str}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#rows}}
+                            <tr>
+                                <th scope="row"><span class="cd-swatch" style="background: {{color}};"></span>{{label}}</th>
+                                <td class="text-end">{{count}}</td>
+                                <td class="text-end">{{active}}</td>
+                                <td class="text-end">{{completion}}</td>
+                                <td class="text-end">{{submission}}</td>
+                                <td class="text-end">{{grade}}</td>
+                            </tr>
+                            {{/rows}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {{/hasdata}}
+            {{^hasdata}}
+                <p class="cd-empty-state mb-0">{{#str}}gender_nodata, report_coursedash{{/str}}</p>
+            {{/hasdata}}
+        </div>
+        {{/gender}}
+    </section>
+    {{/overview}}
+
+    {{! ========== 2. Engagement ========== }}
+    {{#engagement}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+
+        <div class="cd-status">
+            <div class="cd-split-bar cd-split-bar-lg" role="img" aria-label="{{title}}">
+                {{#segments}}{{#show}}<span style="--cd-seg: {{color}};" data-width="{{pct}}" title="{{label}} : {{count}}"></span>{{/show}}{{/segments}}
+            </div>
+            <ul class="cd-legend list-unstyled">
+                {{#segments}}
+                <li><span class="cd-swatch" style="background: {{color}};"></span><strong>{{count}}</strong> {{label}} <span class="text-muted">({{pctround}} %)</span></li>
+                {{/segments}}
+            </ul>
+        </div>
+
+        {{#timeline}}{{> report_coursedash/chart}}{{/timeline}}
+
+        {{> report_coursedash/kpis}}
+
+        {{#heatmap}}
+        <div class="cd-chartbox">
+            <h4 class="cd-chart-title">{{#str}}chart_heatmap, report_coursedash{{/str}}</h4>
+            {{#hasdata}}
+            <div class="cd-heatmap-wrap">
+                <table class="cd-heatmap">
+                    <thead><tr><th></th>{{#hours}}<th scope="col">{{label}}</th>{{/hours}}</tr></thead>
+                    <tbody>
+                        {{#rows}}
+                        <tr><th scope="row">{{day}}</th>{{#cells}}<td style="--i: {{intensity}};" title="{{title}}"></td>{{/cells}}</tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+                <div class="cd-heatmap-legend">
+                    {{#str}}heatmap_less, report_coursedash{{/str}}
+                    <span style="--i: 0.1;"></span><span style="--i: 0.4;"></span><span style="--i: 0.7;"></span><span style="--i: 1;"></span>
+                    {{#str}}heatmap_more, report_coursedash{{/str}}
+                </div>
+            </div>
+            {{/hasdata}}
+            {{^hasdata}}<p class="cd-empty-state">{{#str}}nodata, report_coursedash{{/str}}</p>{{/hasdata}}
+        </div>
+        {{/heatmap}}
+
+        <div class="cd-grid-2-1">
+            {{#resources}}{{> report_coursedash/chart}}{{/resources}}
+            {{#unviewed}}
+            <div class="cd-chartbox">
+                <h4 class="cd-chart-title">{{#str}}unviewed, report_coursedash{{/str}}</h4>
+                {{#hasitems}}
+                    <p class="cd-note">{{#str}}unviewed_count, report_coursedash, {{count}}{{/str}}</p>
+                    <ul class="cd-resource-list list-unstyled mb-0">
+                        {{#items}}<li><img src="{{icon}}" alt="" class="icon"><a href="{{url}}">{{name}}</a></li>{{/items}}
+                    </ul>
+                    {{#more}}<p class="cd-note mt-2 mb-0">{{#str}}andmore, report_coursedash, {{more}}{{/str}}</p>{{/more}}
+                {{/hasitems}}
+                {{^hasitems}}<p class="cd-empty-state">{{#str}}unviewed_none, report_coursedash{{/str}}</p>{{/hasitems}}
+            </div>
+            {{/unviewed}}
+        </div>
+    </section>
+    {{/engagement}}
+
+    {{! ========== 3. Progress ========== }}
+    {{#progress}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        {{> report_coursedash/kpis}}
+        {{#chart}}{{> report_coursedash/chart}}{{/chart}}
+    </section>
+    {{/progress}}
+
+    {{! ========== 4. Assignments ========== }}
+    {{#assignments}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        {{> report_coursedash/kpis}}
+        {{#chart}}{{> report_coursedash/chart}}{{/chart}}
+        <div class="cd-links">
+            {{#links}}<a href="{{url}}" class="cd-chip">{{name}}{{#missing}} <span class="cd-chip-count">{{missing}}</span>{{/missing}}</a>{{/links}}
+        </div>
+    </section>
+    {{/assignments}}
+
+    {{! ========== 5. Results ========== }}
+    {{#results}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        {{> report_coursedash/kpis}}
+        {{#chart}}{{> report_coursedash/chart}}{{/chart}}
+    </section>
+    {{/results}}
+
+    {{! ========== 6. Rankings ========== }}
+    {{#rankings}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        <div class="cd-grid-1-1">
+            <div class="cd-chartbox cd-ranking-active">
+                <h4 class="cd-chart-title">{{#str}}top_active, report_coursedash{{/str}}</h4>
+                <p class="cd-note">{{#str}}top_active_desc, report_coursedash{{/str}}</p>
+                {{#hastopactive}}{{#topactive}}{{> report_coursedash/ranking}}{{/topactive}}{{/hastopactive}}
+                {{^hastopactive}}<p class="cd-empty-state">{{#str}}top_none_active, report_coursedash{{/str}}</p>{{/hastopactive}}
+            </div>
+            <div class="cd-chartbox cd-ranking-grades">
+                <h4 class="cd-chart-title">{{#str}}top_grades, report_coursedash{{/str}}</h4>
+                <p class="cd-note">{{#str}}top_grades_desc, report_coursedash{{/str}}</p>
+                {{#hastopgrades}}{{#topgrades}}{{> report_coursedash/ranking}}{{/topgrades}}{{/hastopgrades}}
+                {{^hastopgrades}}<p class="cd-empty-state">{{#str}}top_none_grades, report_coursedash{{/str}}</p>{{/hastopgrades}}
+            </div>
+        </div>
+
+        <p class="cd-rewards-link">
+            <a href="{{studentrankingurl}}"><i class="fa fa-users" aria-hidden="true"></i> {{#str}}ranking_link, report_coursedash{{/str}}</a>
+        </p>
+        <p class="cd-rewards-link">
+            <a href="{{rewardsurl}}"><i class="fa fa-trophy" aria-hidden="true"></i> {{#str}}courserewards_link, report_coursedash{{/str}}</a>
+        </p>
+        {{#autorewardsurl}}
+        <p class="cd-rewards-link">
+            <a href="{{autorewardsurl}}"><i class="fa fa-magic" aria-hidden="true"></i> {{#str}}auto_link, report_coursedash{{/str}}</a>
+            {{#autorewardson}}<span class="cd-badge">{{#str}}auto_on, report_coursedash{{/str}}</span>{{/autorewardson}}
+        </p>
+        {{/autorewardsurl}}
+
+        {{#canreward}}{{#rewardform}}
+        <dialog class="cd-dialog" data-cd-reward-dialog data-for="{{#str}}reward_for, report_coursedash, %student%{{/str}}" aria-labelledby="cd-reward-heading">
+            <form method="post" action="{{action}}" enctype="multipart/form-data" class="cd-reward-form">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="userid" value="">
+                {{#params}}<input type="hidden" name="{{name}}" value="{{value}}">{{/params}}
+                <div class="cd-dialog-head">
+                    <img src="{{defaultimage}}" alt="" class="cd-reward-preview" data-cd-preview data-default="{{defaultimage}}">
+                    <div>
+                        <h4 id="cd-reward-heading" class="mb-1">{{#str}}reward_dialog_title, report_coursedash{{/str}}</h4>
+                        <p class="cd-note mb-0" data-cd-student></p>
+                    </div>
+                </div>
+                <label class="cd-dialog-field">
+                    <span>{{#str}}reward_field_title, report_coursedash{{/str}}</span>
+                    <input type="text" name="title" class="form-control" maxlength="255" required>
+                </label>
+                <label class="cd-dialog-field">
+                    <span>{{#str}}reward_field_image, report_coursedash, {{maxsize}}{{/str}}</span>
+                    <input type="file" name="image" class="form-control" accept="image/png,image/jpeg,image/gif,image/webp" data-cd-image>
+                </label>
+                <label class="cd-dialog-field">
+                    <span>{{#str}}reward_field_message, report_coursedash{{/str}}</span>
+                    <textarea name="message" class="form-control" rows="3"></textarea>
+                </label>
+                <div class="cd-dialog-actions">
+                    <button type="button" class="btn btn-secondary" data-cd-close>{{#str}}cancel{{/str}}</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane" aria-hidden="true"></i> {{#str}}reward_send, report_coursedash{{/str}}</button>
+                </div>
+            </form>
+        </dialog>
+        {{/rewardform}}{{/canreward}}
+    </section>
+    {{/rankings}}
+
+    {{! ========== To grade ========== }}
+    {{#grading}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        {{> report_coursedash/kpis}}
+        {{#hasitems}}
+        <ul class="cd-queue list-unstyled mb-0">
+            {{#items}}
+            <li class="cd-queue-item is-{{urgency}}">
+                <img src="{{icon}}" alt="" class="cd-queue-icon">
+                <div class="cd-queue-body">
+                    <div class="cd-queue-top"><span class="cd-queue-type">{{type}}</span><strong>{{name}}</strong></div>
+                    <div class="cd-queue-meta">
+                        {{#context}}<span>{{context}}</span> · {{/context}}<span class="cd-queue-age"><i class="fa fa-clock" aria-hidden="true"></i> {{since}}</span>
+                    </div>
+                    {{#students}}<div class="cd-queue-students"><i class="fa fa-user" aria-hidden="true"></i> {{students}}</div>{{/students}}
+                </div>
+                <span class="badge rounded-pill cd-queue-count" title="{{#str}}queue_count, report_coursedash{{/str}}">{{count}}</span>
+                <a href="{{url}}" class="btn btn-primary btn-sm">{{action}}</a>
+            </li>
+            {{/items}}
+        </ul>
+        {{/hasitems}}
+        {{^hasitems}}<p class="cd-empty-state mb-0">{{#str}}grading_none, report_coursedash{{/str}}</p>{{/hasitems}}
+    </section>
+    {{/grading}}
+
+    {{! ========== 7. Students to follow ========== }}
+    {{#attention}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        {{#hasitems}}
+            <ul class="cd-attention list-unstyled mb-0">
+                {{#items}}
+                <li class="cd-attention-item{{#critical}} is-critical{{/critical}}">
+                    {{{picture}}}
+                    <div class="cd-attention-body">
+                        <strong>{{fullname}}</strong>
+                        <div>{{#risks}}<span class="cd-risk">{{text}}</span>{{/risks}}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-cd-write="{{userid}}" data-href="{{messageurl}}" title="{{#str}}sendmessage, report_coursedash{{/str}}">
+                        <i class="fa fa-envelope" aria-hidden="true"></i><span class="visually-hidden">{{#str}}sendmessage, report_coursedash{{/str}}</span>
+                    </button>
+                </li>
+                {{/items}}
+            </ul>
+            {{#more}}<p class="cd-note mt-3 mb-0">{{#str}}attention_more, report_coursedash, {{more}}{{/str}}</p>{{/more}}
+        {{/hasitems}}
+        {{^hasitems}}<p class="cd-empty-state mb-0">{{#str}}atrisk_none, report_coursedash{{/str}}</p>{{/hasitems}}
+    </section>
+    {{/attention}}
+
+    {{! ========== 8. Details ========== }}
+    {{#details}}
+    <section id="{{id}}" class="cd-section" style="--cd-c: {{color}};">
+        {{> report_coursedash/section_header}}
+        <div class="cd-table-tools">
+            <input type="search" class="form-control form-control-sm cd-search"
+                   placeholder="{{#str}}search, report_coursedash{{/str}}" aria-label="{{#str}}search, report_coursedash{{/str}}">
+            <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-secondary active" aria-pressed="true" data-filter="all">{{#str}}filter_all, report_coursedash{{/str}}</button>
+                <button type="button" class="btn btn-outline-secondary" aria-pressed="false" data-filter="risk">{{#str}}filter_risk, report_coursedash{{/str}}</button>
+                <button type="button" class="btn btn-outline-secondary" aria-pressed="false" data-filter="inactive">{{#str}}filter_inactive, report_coursedash{{/str}}</button>
+            </div>
+            <label class="cd-perpage">
+                <span>{{#str}}perpage, report_coursedash{{/str}}</span>
+                <select class="form-select form-select-sm custom-select custom-select-sm" data-cd-perpage>
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle cd-table mb-0">
+                <thead>
+                    <tr>
+                        {{#canmessage}}<th class="cd-check"><input type="checkbox" class="form-check-input" data-cd-check-page aria-label="{{#str}}select_page, report_coursedash{{/str}}"></th>{{/canmessage}}
+                        <th data-sort="text">{{#str}}col_student, report_coursedash{{/str}}</th>
+                        <th data-sort="num">{{#str}}col_lastaccess, report_coursedash{{/str}}</th>
+                        <th data-sort="num" class="text-end">{{#str}}col_views, report_coursedash{{/str}}</th>
+                        <th data-sort="num" class="text-end">{{#str}}col_resources, report_coursedash{{/str}}</th>
+                        <th data-sort="num" class="text-end">{{#str}}col_actions, report_coursedash{{/str}}</th>
+                        <th data-sort="num">{{#str}}col_completion, report_coursedash{{/str}}</th>
+                        <th data-sort="num">{{#str}}col_assign, report_coursedash{{/str}}</th>
+                        <th data-sort="num" class="text-end">{{#str}}col_grade, report_coursedash{{/str}}</th>
+                        <th data-sort="num">{{#str}}col_status, report_coursedash{{/str}}</th>
+                        <th data-sort="num" class="text-center">{{#str}}col_messages, report_coursedash{{/str}}</th>
+                        <th><span class="visually-hidden">{{#str}}col_links, report_coursedash{{/str}}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr data-userid="{{userid}}" data-name="{{fullname}}" data-risk="{{risksort}}" data-inactive="{{#isinactive}}1{{/isinactive}}{{^isinactive}}0{{/isinactive}}">
+                        {{#canmessage}}<td class="cd-check"><input type="checkbox" class="form-check-input" data-cd-check value="{{userid}}" aria-label="{{#str}}select_student, report_coursedash, {{fullname}}{{/str}}"></td>{{/canmessage}}
+                        <td data-value="{{fullname}}"><span class="cd-user">{{{picture}}} {{fullname}}</span></td>
+                        <td data-value="{{lastaccess}}" class="cd-status-{{status}}">{{lastaccessstr}}</td>
+                        <td data-value="{{views}}" class="text-end">{{views}}</td>
+                        <td data-value="{{resources}}" class="text-end">{{resources}}<small class="text-muted">/{{nbresources}}</small></td>
+                        <td data-value="{{actions}}" class="text-end">{{actions}}</td>
+                        <td data-value="{{completionpct}}">
+                            {{#hascompletion}}
+                                <div class="cd-progress"><span style="width: {{completionpct}}%;"></span></div>
+                                <small>{{completionpct}} %{{#coursecompleted}} ✓{{/coursecompleted}}</small>
+                            {{/hascompletion}}
+                            {{^hascompletion}}<span class="text-muted">–</span>{{/hascompletion}}
+                        </td>
+                        <td data-value="{{submitted}}">
+                            {{#hasassigns}}
+                                {{submitted}}/{{nbassigns}}
+                                {{#late}}<span class="cd-dot cd-dot-late" title="{{#str}}series_late, report_coursedash{{/str}}">{{late}}</span>{{/late}}
+                                {{#missing}}<span class="cd-dot cd-dot-missing" title="{{#str}}series_missing, report_coursedash{{/str}}">{{missing}}</span>{{/missing}}
+                            {{/hasassigns}}
+                            {{^hasassigns}}<span class="text-muted">–</span>{{/hasassigns}}
+                        </td>
+                        <td data-value="{{gradesort}}" class="text-end">{{#hasgrade}}{{grade}} %{{/hasgrade}}{{^hasgrade}}<span class="text-muted">–</span>{{/hasgrade}}</td>
+                        <td data-value="{{risksort}}"><span class="cd-level cd-level-{{risklevel}}" {{#risktitle}}title="{{risktitle}}"{{/risktitle}}>{{levellabel}}</span></td>
+                        <td data-value="{{msgcount}}" class="text-center">
+                            {{#hasmsg}}<button type="button" class="cd-msg cd-msg-{{msgstate}}" data-cd-msglist="{{msgjson}}" data-student="{{fullname}}"
+                                title="{{#str}}msg_view, report_coursedash{{/str}} · {{msgstatestr}}">
+                                <i class="fa fa-envelope" aria-hidden="true"></i> {{msgcount}}
+                                <span class="visually-hidden">{{msgstatestr}}</span>
+                            </button>{{/hasmsg}}
+                            {{^hasmsg}}<span class="text-muted">–</span>{{/hasmsg}}
+                        </td>
+                        <td class="text-nowrap text-end">
+                            <a href="{{studenturl}}" class="btn btn-sm btn-link" title="{{#str}}sd_view_student, report_coursedash{{/str}}">{{#pix}}i/dashboard, core, {{#str}}sd_view_student, report_coursedash{{/str}}{{/pix}}</a>
+                            <a href="{{reporturl}}" class="btn btn-sm btn-link" title="{{#str}}viewreport, report_coursedash{{/str}}">{{#pix}}i/report, core, {{#str}}viewreport, report_coursedash{{/str}}{{/pix}}</a>
+                            {{#canmessage}}<button type="button" class="btn btn-sm btn-link" data-cd-write="{{userid}}" data-href="{{messageurl}}" title="{{#str}}sendmessage, report_coursedash{{/str}}">{{#pix}}t/message, core, {{#str}}sendmessage, report_coursedash{{/str}}{{/pix}}</button>{{/canmessage}}
+                        </td>
+                    </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        </div>
+        <p class="cd-empty-state cd-empty mt-3 mb-0" hidden>{{#str}}nomatch, report_coursedash{{/str}}</p>
+
+        <nav class="cd-pages" aria-label="{{#str}}pages, report_coursedash{{/str}}" data-info="{{#str}}pages_info, report_coursedash{{/str}}" data-page="{{#str}}pages_num, report_coursedash{{/str}}">
+            <span class="cd-pages-info" aria-live="polite"></span>
+            <div class="cd-pages-buttons">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-cd-page="prev">{{#str}}page_prev, report_coursedash{{/str}}</button>
+                <span class="cd-pages-num"></span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-cd-page="next">{{#str}}page_next, report_coursedash{{/str}}</button>
+            </div>
+        </nav>
+
+        <dialog class="cd-dialog cd-msg-dialog" data-cd-msg-dialog aria-labelledby="cd-msg-heading"
+                data-title="{{#str}}msg_history, report_coursedash, %student%{{/str}}" data-from="{{#str}}msg_from, report_coursedash, %sender%{{/str}}"
+                data-nosubject="{{#str}}msg_nosubject, report_coursedash{{/str}}">
+            <div class="cd-dialog-head">
+                <h4 id="cd-msg-heading" class="mb-0"></h4>
+            </div>
+            <ol class="cd-msg-list list-unstyled"></ol>
+            <div class="cd-dialog-actions">
+                <button type="button" class="btn btn-secondary" data-cd-msg-close>{{#str}}closebuttontitle{{/str}}</button>
+            </div>
+        </dialog>
+
+        {{#canmessage}}{{#messageform}}
+        <form class="cd-compose" id="cd-compose" method="post" action="{{action}}" data-cd-compose
+              data-confirm="{{#str}}msg_confirm, report_coursedash, %n%{{/str}}"
+              data-none="{{#str}}msg_none, report_coursedash{{/str}}"
+              data-count-one="{{#str}}msg_count_one, report_coursedash{{/str}}"
+              data-count-many="{{#str}}msg_count_many, report_coursedash, %n%{{/str}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            {{#params}}<input type="hidden" name="{{name}}" value="{{value}}">{{/params}}
+            <div data-cd-recipients></div>
+            <h4 class="cd-chart-title">{{#str}}msg_title, report_coursedash{{/str}}</h4>
+            <p class="cd-compose-to"><strong>{{#str}}msg_to, report_coursedash{{/str}}</strong> <span data-cd-selected-count></span>
+                <button type="button" class="btn btn-sm btn-link" data-cd-clear>{{#str}}msg_clear, report_coursedash{{/str}}</button></p>
+            <label class="form-check cd-compose-all">
+                <input type="checkbox" class="form-check-input" data-cd-applyall>
+                <span class="form-check-label" data-cd-applyall-label data-template="{{#str}}msg_applyall, report_coursedash, %n%{{/str}}"></span>
+            </label>
+            <label class="cd-compose-field">
+                <span>{{#str}}msg_subject, report_coursedash{{/str}}</span>
+                <input type="text" name="subject" class="form-control" maxlength="255">
+            </label>
+            <label class="cd-compose-field">
+                <span>{{#str}}msg_body, report_coursedash{{/str}}</span>
+                <textarea name="message" class="form-control" rows="6" required></textarea>
+            </label>
+            <p class="cd-note">{{#str}}msg_variables, report_coursedash{{/str}}</p>
+            <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane" aria-hidden="true"></i> {{#str}}msg_send, report_coursedash{{/str}}</button>
+        </form>
+        {{/messageform}}{{/canmessage}}
+    </section>
+    {{/details}}
+
+    {{/hasstudents}}
+</div>

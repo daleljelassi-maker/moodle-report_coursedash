@@ -1,0 +1,21 @@
+{{!
+    @template report_coursedash/kpis
+
+    Row of indicator tiles. Values are animated by the JavaScript module.
+
+    Example context (json):
+    {"kpis": [{"label": "Students", "value": 24, "display": "24", "decimals": 0, "suffix": "", "color": "#0f6cbf", "icon": "users"}]}
+}}
+<div class="cd-kpis">
+    {{#kpis}}
+    <div class="cd-kpi" style="--cd-accent: {{color}};">
+        <span class="cd-kpi-icon" aria-hidden="true"><i class="fa fa-{{icon}}"></i></span>
+        <div class="cd-kpi-value" data-countup="{{value}}" data-decimals="{{decimals}}" data-suffix="{{suffix}}">{{display}}</div>
+        <div class="cd-kpi-label">{{label}}</div>
+        {{#help}}<div class="cd-kpi-help">{{help}}</div>{{/help}}
+        {{#hasbar}}
+            <div class="cd-kpi-bar" role="presentation"><span data-width="{{bar}}" style="width: {{bar}}%;"></span></div>
+        {{/hasbar}}
+    </div>
+    {{/kpis}}
+</div>

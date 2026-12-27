@@ -1,0 +1,78 @@
+{{!
+    @template report_coursedash/ranking_page
+
+    Engagement ranking page, for students (and for teachers, who can turn it on or off).
+
+    Example context (json):
+    {"enabled": true, "canmanage": true, "siteenabled": true, "isstaff": false, "formurl": "#", "sesskey": "x", "id": 2,
+     "toenable": 0, "hidden": false, "tohide": 1, "backurl": "", "showhideform": true, "empty": false, "hasitems": true,
+     "hasme": true, "me": {"rank": 7, "total": 24}, "hasmeitem": false,
+     "items": [{"rank": 1, "podium": true, "userid": 3, "fullname": "Ana Diaz", "picture": "", "main": "12 / 15 activities",
+                "detail": "", "bar": 80, "isme": false, "hiddenflag": false}]}
+}}
+<div class="report-coursedash cd-ranking-page" style="--cd-c: #c58b00;">
+    {{#backurl}}<p><a href="{{backurl}}">← {{#str}}backtodashboard, report_coursedash{{/str}}</a></p>{{/backurl}}
+
+    {{#canmanage}}
+    <div class="cd-chartbox cd-ranking-admin">
+        <form method="post" action="{{formurl}}" class="d-flex flex-wrap align-items-center" style="gap: 0.75rem;">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="id" value="{{id}}">
+            <input type="hidden" name="enable" value="{{toenable}}">
+            <span>
+                {{#enabled}}<strong>{{#str}}ranking_state_on, report_coursedash{{/str}}</strong>{{/enabled}}
+                {{^enabled}}<strong>{{#str}}ranking_state_off, report_coursedash{{/str}}</strong>{{/enabled}}
+            </span>
+            {{#siteenabled}}
+            <button type="submit" class="btn btn-sm {{#enabled}}btn-outline-secondary{{/enabled}}{{^enabled}}btn-primary{{/enabled}}">
+                {{#enabled}}{{#str}}ranking_turnoff, report_coursedash{{/str}}{{/enabled}}
+                {{^enabled}}{{#str}}ranking_turnon, report_coursedash{{/str}}{{/enabled}}
+            </button>
+            {{/siteenabled}}
+        </form>
+        {{^siteenabled}}<p class="cd-note mb-0">{{#str}}ranking_site_off, report_coursedash{{/str}}</p>{{/siteenabled}}
+        {{#siteenabled}}<p class="cd-note mb-0 mt-2">{{#str}}ranking_teacher_note, report_coursedash{{/str}}</p>{{/siteenabled}}
+    </div>
+    {{/canmanage}}
+
+    {{#enabled}}
+    <p class="cd-note">{{#str}}ranking_intro, report_coursedash{{/str}}</p>
+
+    {{#hasme}}
+    <div class="cd-ranking-me alert alert-info" role="status">
+        <i class="fa fa-trophy" aria-hidden="true"></i>
+        {{#me}}{{#str}}ranking_yourrank, report_coursedash, {"rank": "{{rank}}", "total": "{{total}}"}{{/str}}{{/me}}
+    </div>
+    {{/hasme}}
+    {{#notranked}}
+    <div class="cd-ranking-me alert alert-secondary" role="status">{{#str}}ranking_notranked, report_coursedash{{/str}}</div>
+    {{/notranked}}
+
+    <div class="cd-chartbox cd-ranking-active">
+        <h4 class="cd-chart-title">{{#str}}ranking_top, report_coursedash{{/str}}</h4>
+        <p class="cd-note">{{#str}}top_active_desc, report_coursedash{{/str}}</p>
+        {{#hasitems}}{{> report_coursedash/ranking}}{{/hasitems}}
+        {{#hasmeitem}}
+        <p class="cd-note mt-3 mb-0" aria-hidden="true">…</p>
+        {{#meitem}}{{> report_coursedash/ranking}}{{/meitem}}
+        {{/hasmeitem}}
+        {{#empty}}<p class="cd-empty-state">{{#str}}top_none_active, report_coursedash{{/str}}</p>{{/empty}}
+    </div>
+
+    {{#showhideform}}
+    <form method="post" action="{{formurl}}" class="cd-ranking-privacy mt-3">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="id" value="{{id}}">
+        <input type="hidden" name="hide" value="{{tohide}}">
+        <p class="cd-note mb-2">
+            {{#hidden}}{{#str}}ranking_hidden_state, report_coursedash{{/str}}{{/hidden}}
+            {{^hidden}}{{#str}}ranking_visible_state, report_coursedash{{/str}}{{/hidden}}
+        </p>
+        <button type="submit" class="btn btn-outline-secondary btn-sm">
+            {{#hidden}}{{#str}}ranking_show_name, report_coursedash{{/str}}{{/hidden}}
+            {{^hidden}}{{#str}}ranking_hide_name, report_coursedash{{/str}}{{/hidden}}
+        </button>
+    </form>
+    {{/showhideform}}
+    {{/enabled}}
+</div>

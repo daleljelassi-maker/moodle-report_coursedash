@@ -1,0 +1,34 @@
+{{!
+    @template report_coursedash/rewards
+
+    Rewards of a course (all of them for teachers, their own for a student).
+
+    Example context (json):
+    {"hasitems": true, "canmanage": false, "items": [{"title": "Assiduity prize", "image": "", "date": "20 October 2026", "issuer": "M. Benali", "hasmessage": false}]}
+}}
+<div class="report-coursedash cd-rewards-page">
+    {{#backurl}}<p><a href="{{backurl}}">← {{#str}}backtodashboard, report_coursedash{{/str}}</a></p>{{/backurl}}
+    {{#studenturl}}<p><a href="{{studenturl}}">← {{#str}}sd_back, report_coursedash{{/str}}</a></p>{{/studenturl}}
+    {{#hasitems}}
+    <ul class="cd-reward-cards list-unstyled">
+        {{#items}}
+        <li class="cd-reward-card">
+            <img src="{{image}}" alt="" class="cd-reward-card-img">
+            <div class="cd-reward-card-body">
+                <h3 class="cd-reward-card-title">{{title}}</h3>
+                {{#canmanage}}<div class="cd-user">{{{picture}}} {{student}}</div>{{/canmanage}}
+                {{#hasmessage}}<blockquote class="cd-reward-card-message">{{message}}</blockquote>{{/hasmessage}}
+                <p class="cd-note mb-0">{{date}}{{#issuer}} · {{#str}}reward_from, report_coursedash, {{issuer}}{{/str}}{{/issuer}}{{#auto}} · {{#str}}reward_auto, report_coursedash{{/str}}{{/auto}}</p>
+            </div>
+            {{#canmanage}}
+            <a href="{{deleteurl}}" class="btn btn-sm btn-link text-danger cd-reward-delete" data-cd-confirm-link="{{confirm}}"
+               title="{{#str}}delete{{/str}}">{{#pix}}t/delete, core, {{#str}}delete{{/str}}{{/pix}}</a>
+            {{/canmanage}}
+        </li>
+        {{/items}}
+    </ul>
+    {{/hasitems}}
+    {{^hasitems}}
+        <p class="cd-empty-state">{{#str}}norewards, report_coursedash{{/str}}</p>
+    {{/hasitems}}
+</div>

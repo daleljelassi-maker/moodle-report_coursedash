@@ -1,0 +1,13 @@
+{{!
+    @template report_coursedash/section_header
+
+    Header of a dashboard section.
+
+    Example context (json):
+    {"number": 1, "title": "Overview", "desc": "Who your students are", "badge": ""}
+}}
+<header class="cd-section-header">
+    <span class="cd-section-num" aria-hidden="true">{{number}}</span>
+    <h3 class="cd-section-title">{{title}}{{#badge}} <span class="cd-badge">{{badge}}</span>{{/badge}}</h3>
+</header>
+{{#desc}}<p class="cd-section-desc">{{desc}}</p>{{/desc}}

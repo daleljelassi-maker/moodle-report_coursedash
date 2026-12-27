@@ -1,0 +1,219 @@
+{{!
+    @template report_coursedash/student_dashboard
+
+    Student dashboard ("My dashboard"). Its own design, separate from the teacher dashboard:
+    a friendly, game-like space (profile card, progress ring, podium, badges to collect).
+
+    Example context (json):
+    {"isstudent": true, "firstname": "Ana", "fullname": "Ana Diaz", "course": "Algorithmique", "motivation": "Keep going!",
+     "hasring": true, "ring": 60, "ringavg": "45", "stats": []}
+}}
+<div id="report-coursedash-student" class="sd-root">
+
+    {{#staffview}}
+    <div class="sd-staffbar" role="status">
+        <i class="fa fa-eye" aria-hidden="true"></i>
+        <span>{{#str}}sd_staffview, report_coursedash, {{fullname}}{{/str}}</span>
+        {{#backurl}}<a href="{{backurl}}">{{#str}}backtodashboard, report_coursedash{{/str}}</a>{{/backurl}}
+    </div>
+    {{/staffview}}
+
+    {{#notstudent}}
+    <div class="sd-card sd-empty-card">
+        <p class="mb-2">{{#str}}sd_notstudent, report_coursedash{{/str}}</p>
+        {{#backurl}}<a class="sd-btn" href="{{backurl}}">{{#str}}backtodashboard, report_coursedash{{/str}}</a>{{/backurl}}
+    </div>
+    {{/notstudent}}
+
+    {{#isstudent}}
+    {{! ================= Profile card ================= }}
+    <header class="sd-hero cd-section">
+        <div class="sd-hero-me">
+            <div class="sd-avatar">{{{avatar}}}</div>
+            <div class="sd-hero-text">
+                <p class="sd-hero-course">{{course}}</p>
+                <h2 class="sd-hero-title">
+                    {{#staffview}}{{fullname}}{{/staffview}}
+                    {{^staffview}}{{#str}}sd_hello, report_coursedash, {{firstname}}{{/str}}{{/staffview}}
+                </h2>
+                {{#motivation}}<p class="sd-hero-motivation">{{motivation}}</p>{{/motivation}}
+            </div>
+        </div>
+        <div class="sd-hero-badges">
+            {{#hasring}}
+            <div class="sd-ring" style="--sd-pct: {{ring}};" role="img"
+                 aria-label="{{#str}}sd_kpi_completion, report_coursedash{{/str}} {{ring}} %">
+                <div class="sd-ring-inner">
+                    <strong><span data-countup="{{ring}}" data-decimals="0">{{ring}}</span>%</strong>
+                    <small>{{#str}}sd_ring_label, report_coursedash{{/str}}</small>
+                </div>
+            </div>
+            {{/hasring}}
+            {{#rank}}
+            <div class="sd-rankbadge{{#podium}} is-podium{{/podium}}{{#place1}} is-gold{{/place1}}{{#place2}} is-silver{{/place2}}{{#place3}} is-bronze{{/place3}}">
+                <span class="sd-rankbadge-hash">#</span><strong data-countup="{{rank}}" data-decimals="0">{{rank}}</strong>
+                <small>{{#str}}sd_rank_of, report_coursedash, {{total}}{{/str}}</small>
+            </div>
+            {{/rank}}
+            {{#norank}}
+            <div class="sd-rankbadge is-none"><strong>–</strong><small>{{#str}}sd_kpi_notranked, report_coursedash{{/str}}</small></div>
+            {{/norank}}
+        </div>
+    </header>
+
+    {{! ================= Quick stats ================= }}
+    <div class="sd-stats cd-section">
+        {{#stats}}
+        <div class="sd-stat sd-tone-{{tone}}">
+            <span class="sd-stat-icon" aria-hidden="true"><i class="fa fa-{{icon}}"></i></span>
+            <div>
+                <div class="sd-stat-value"><span data-countup="{{value}}" data-decimals="0">{{value}}</span>{{#suffix}} <small>{{suffix}}</small>{{/suffix}}</div>
+                <div class="sd-stat-label">{{label}}</div>
+            </div>
+        </div>
+        {{/stats}}
+        {{#hasring}}{{#ringavg}}
+        <div class="sd-stat sd-tone-violet">
+            <span class="sd-stat-icon" aria-hidden="true"><i class="fa fa-users"></i></span>
+            <div>
+                <div class="sd-stat-value">{{ringavg}} <small>%</small></div>
+                <div class="sd-stat-label">{{#str}}sd_class, report_coursedash{{/str}}</div>
+            </div>
+        </div>
+        {{/ringavg}}{{/hasring}}
+    </div>
+
+    <div class="sd-grid">
+        {{! ================= My mission: next activities ================= }}
+        {{#progress}}
+        <section class="sd-card sd-mission cd-section" aria-labelledby="sd-mission-title">
+            <h3 id="sd-mission-title" class="sd-card-title"><span class="sd-dot sd-tone-violet"><i class="fa fa-route" aria-hidden="true"></i></span>{{#str}}sd_mission_title, report_coursedash{{/str}}</h3>
+            {{#nocompletion}}<p class="sd-muted">{{#str}}sd_nocompletion, report_coursedash{{/str}}</p>{{/nocompletion}}
+            {{#hascompletion}}
+            <div class="sd-track" role="presentation"><span data-width="{{mypct}}" style="width: {{mypct}}%;"></span></div>
+            <p class="sd-muted sd-small">{{donetext}}</p>
+            {{#coursecompleted}}<div class="sd-success"><i class="fa fa-graduation-cap" aria-hidden="true"></i> {{coursecompleted}}</div>{{/coursecompleted}}
+            {{#hasnext}}
+            <ol class="sd-steps">
+                {{#next}}
+                <li class="sd-step{{#overdue}} is-overdue{{/overdue}}">
+                    <img src="{{icon}}" alt="" class="sd-step-icon">
+                    <div class="sd-step-body">
+                        <a href="{{url}}" class="sd-step-name">{{name}}</a>
+                        {{#expected}}<small>{{#str}}sd_expected, report_coursedash, {{expected}}{{/str}}</small>{{/expected}}
+                        {{#failed}}<small>{{#str}}sd_failed, report_coursedash{{/str}}</small>{{/failed}}
+                    </div>
+                    <a href="{{url}}" class="sd-btn sd-btn-sm">{{#str}}sd_start, report_coursedash{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                </li>
+                {{/next}}
+            </ol>
+            {{#moreleft}}<p class="sd-muted sd-small mb-0">{{moreleft}}</p>{{/moreleft}}
+            {{/hasnext}}
+            {{^hasnext}}<div class="sd-success"><i class="fa fa-check-circle" aria-hidden="true"></i> {{#str}}sd_next_none, report_coursedash{{/str}}</div>{{/hasnext}}
+            {{/hascompletion}}
+        </section>
+        {{/progress}}
+
+        {{! ================= Podium ================= }}
+        {{#ranking}}
+        <section class="sd-card sd-league cd-section" aria-labelledby="sd-league-title">
+            <h3 id="sd-league-title" class="sd-card-title"><span class="sd-dot sd-tone-sun"><i class="fa fa-trophy" aria-hidden="true"></i></span>{{#str}}sd_league_title, report_coursedash{{/str}}</h3>
+            {{#haspodium}}
+            <ol class="sd-podium" aria-label="{{#str}}ranking_top, report_coursedash{{/str}}">
+                {{#podium}}
+                <li class="sd-podium-place sd-place-{{rank}}{{#isme}} is-me{{/isme}}">
+                    <div class="sd-podium-avatar">{{#bigpicture}}{{{bigpicture}}}{{/bigpicture}}{{^bigpicture}}<span class="sd-anon">{{initial}}</span>{{/bigpicture}}</div>
+                    <div class="sd-podium-name">{{fullname}}{{#isme}} <span class="sd-me-tag">{{#str}}ranking_you, report_coursedash{{/str}}</span>{{/isme}}</div>
+                    <div class="sd-podium-score">{{main}}</div>
+                    <div class="sd-podium-step"><span>{{rank}}</span></div>
+                </li>
+                {{/podium}}
+            </ol>
+            {{/haspodium}}
+            {{^haspodium}}<p class="sd-muted">{{#str}}top_none_active, report_coursedash{{/str}}</p>{{/haspodium}}
+            {{#hasothers}}
+            <ol class="sd-leaders">
+                {{#others}}
+                <li class="sd-leader{{#isme}} is-me{{/isme}}"><span class="sd-leader-rank">{{rank}}</span><span class="sd-leader-name">{{fullname}}{{#isme}} <span class="sd-me-tag">{{#str}}ranking_you, report_coursedash{{/str}}</span>{{/isme}}</span><span class="sd-leader-score">{{main}}</span></li>
+                {{/others}}
+            </ol>
+            {{/hasothers}}
+            {{#meline}}
+            <ol class="sd-leaders sd-leaders-me">
+                <li class="sd-leader is-me"><span class="sd-leader-rank">{{rank}}</span><span class="sd-leader-name">{{fullname}} <span class="sd-me-tag">{{#str}}ranking_you, report_coursedash{{/str}}</span></span><span class="sd-leader-score">{{main}}</span></li>
+            </ol>
+            {{/meline}}
+            {{#notranked}}<p class="sd-muted sd-small">{{#str}}ranking_notranked, report_coursedash{{/str}}</p>{{/notranked}}
+            <a class="sd-link" href="{{rankingurl}}">{{#str}}sd_ranking_link, report_coursedash{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        </section>
+        {{/ranking}}
+
+        {{! ================= Assignments ================= }}
+        {{#assignments}}
+        <section class="sd-card sd-homework cd-section" aria-labelledby="sd-homework-title">
+            <h3 id="sd-homework-title" class="sd-card-title"><span class="sd-dot sd-tone-coral"><i class="fa fa-file-alt" aria-hidden="true"></i></span>{{#str}}sd_section_assignments, report_coursedash{{/str}}</h3>
+            <ul class="sd-homework-list">
+                {{#items}}
+                <li class="sd-hw is-{{state}}{{#soon}} is-soon{{/soon}}">
+                    <span class="sd-hw-flag" aria-hidden="true"></span>
+                    <div class="sd-hw-body">
+                        {{#url}}<a href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}
+                        {{#due}}<small>{{due}}</small>{{/due}}
+                    </div>
+                    <span class="sd-chip">{{label}}</span>
+                </li>
+                {{/items}}
+            </ul>
+        </section>
+        {{/assignments}}
+
+        {{! ================= My week ================= }}
+        {{#activity}}
+        <section class="sd-card sd-week cd-section" aria-labelledby="sd-week-title">
+            <h3 id="sd-week-title" class="sd-card-title"><span class="sd-dot sd-tone-mint"><i class="fa fa-chart-line" aria-hidden="true"></i></span>{{#str}}sd_section_activity, report_coursedash{{/str}}</h3>
+            {{#nolog}}<p class="sd-muted">{{#str}}nologstore, report_coursedash{{/str}}</p>{{/nolog}}
+            <ul class="sd-minis">
+                {{#kpis}}<li><strong>{{display}}</strong><span>{{label}}</span></li>{{/kpis}}
+            </ul>
+            {{#chart}}
+            {{#hasdata}}
+            <div class="sd-canvas" style="height: 220px;">
+                <canvas data-cd-chart="{{spec}}" role="img" aria-label="{{title}}"></canvas>
+            </div>
+            <p class="sd-muted sd-small mb-0">{{title}}</p>
+            {{/hasdata}}
+            {{/chart}}
+        </section>
+        {{/activity}}
+    </div>
+
+    {{! ================= Trophy cabinet ================= }}
+    <section class="sd-card sd-trophies cd-section" aria-labelledby="sd-trophies-title">
+        <h3 id="sd-trophies-title" class="sd-card-title"><span class="sd-dot sd-tone-pink"><i class="fa fa-award" aria-hidden="true"></i></span>{{#str}}sd_trophies_title, report_coursedash{{/str}}</h3>
+        <ul class="sd-badges">
+            {{#rewards.items}}
+            <li class="sd-badge is-earned">
+                <img src="{{image}}" alt="">
+                <strong>{{title}}</strong>
+                <small>{{date}}{{#auto}} · {{#str}}reward_auto, report_coursedash{{/str}}{{/auto}}</small>
+            </li>
+            {{/rewards.items}}
+            {{#badges}}
+            <li class="sd-badge is-locked">
+                <img src="{{image}}" alt="">
+                <strong>{{title}}</strong>
+                <small><i class="fa fa-lock" aria-hidden="true"></i> {{hint}}</small>
+            </li>
+            {{/badges}}
+        </ul>
+        {{^rewards.hasitems}}{{^hasbadges}}<p class="sd-muted mb-0">{{#str}}sd_norewards, report_coursedash{{/str}}</p>{{/hasbadges}}{{/rewards.hasitems}}
+        {{#rewards.more}}{{#rewards.url}}<a class="sd-link" href="{{rewards.url}}">{{#str}}sd_rewards_all, report_coursedash, {{rewards.count}}{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>{{/rewards.url}}{{/rewards.more}}
+        {{#hasautorules}}
+        <details class="sd-rules">
+            <summary>{{#str}}sd_autorules_title, report_coursedash{{/str}}</summary>
+            <ul>{{#autorules}}<li>{{text}}</li>{{/autorules}}</ul>
+        </details>
+        {{/hasautorules}}
+    </section>
+    {{/isstudent}}
+</div>

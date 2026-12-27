@@ -1,0 +1,38 @@
+{{!
+    @template report_coursedash/ranking
+
+    Ranked list of students, with their rewards and the "Reward" button.
+
+    Example context (json):
+    {"items": [{"rank": 1, "podium": true, "userid": 3, "fullname": "Ana Diaz", "picture": "", "main": "12 / 15", "detail": "", "bar": 80, "canreward": true, "rewardtitle": "Prize"}]}
+}}
+<ol class="cd-ranking list-unstyled mb-0">
+    {{#items}}
+    <li class="cd-ranking-item{{#podium}} is-podium{{/podium}}{{#isme}} is-me{{/isme}}">
+        <span class="cd-rank cd-rank-{{rank}}" aria-label="#{{rank}}">{{rank}}</span>
+        {{{picture}}}
+        <div class="cd-ranking-body">
+            <div class="cd-ranking-line">
+                <strong class="text-truncate">{{fullname}}</strong>{{#isme}} <span class="cd-badge">{{#str}}ranking_you, report_coursedash{{/str}}</span>{{/isme}}{{#hiddenflag}} <small class="text-muted">({{#str}}ranking_hidden_flag, report_coursedash{{/str}})</small>{{/hiddenflag}}
+                <span class="cd-ranking-main">{{main}}</span>
+            </div>
+            <div class="cd-ranking-bar" role="presentation"><span data-width="{{bar}}" style="width: {{bar}}%;"></span></div>
+            <div class="cd-ranking-foot">
+                {{#detail}}<small class="cd-ranking-detail">{{detail}}</small>{{/detail}}
+                {{#hasearned}}
+                <span class="cd-earned">
+                    {{#earned}}<img src="{{image}}" alt="{{title}}" title="{{title}}" class="cd-earned-img">{{/earned}}
+                </span>
+                {{/hasearned}}
+            </div>
+        </div>
+        {{#canreward}}
+        <button type="button" class="btn btn-sm btn-outline-secondary cd-reward-btn" data-cd-reward
+                data-userid="{{userid}}" data-student="{{fullname}}" data-title="{{rewardtitle}}"
+                title="{{#str}}reward_button_for, report_coursedash, {{fullname}}{{/str}}">
+            <i class="fa fa-trophy" aria-hidden="true"></i><span class="cd-reward-label">{{#str}}reward_button, report_coursedash{{/str}}</span>
+        </button>
+        {{/canreward}}
+    </li>
+    {{/items}}
+</ol>

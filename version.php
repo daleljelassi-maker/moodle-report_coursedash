@@ -1,0 +1,23 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+
+/**
+ * Version details.
+ *
+ * @package    report_coursedash
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$plugin->component = 'report_coursedash';
+$plugin->version   = 2026122700;
+$plugin->requires  = 2025041400; // Moodle 5.0 minimum.
+$plugin->supported = [500, 502];
+$plugin->maturity  = MATURITY_ALPHA;
+$plugin->release   = '0.16.0 (PédaPilot)';

@@ -1,0 +1,19 @@
+{{!
+    @template report_coursedash/chart
+
+    A chart drawn with Chart.js from a JSON description.
+
+    Example context (json):
+    {"title": "Grades", "hasdata": true, "height": 280, "spec": "{\"labels\":[],\"datasets\":[]}"}
+}}
+<div class="cd-chartbox">
+    <h4 class="cd-chart-title">{{title}}</h4>
+    {{#hasdata}}
+        <div class="cd-canvas" style="height: {{height}}px;">
+            <canvas data-cd-chart="{{spec}}" role="img" aria-label="{{title}}"></canvas>
+        </div>
+    {{/hasdata}}
+    {{^hasdata}}
+        <p class="cd-empty-state">{{#str}}nodata, report_coursedash{{/str}}</p>
+    {{/hasdata}}
+</div>

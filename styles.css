@@ -1,0 +1,1919 @@
+/* Mon tableau de pilotage pédagogique – report_coursedash.
+ *
+ * Native Moodle look: white cards with a thin border, theme buttons and menus,
+ * no gradient, no transparency. Colours come from the theme (Bootstrap 5
+ * variables), so the page follows the site branding and dark mode.
+ * A colour is only used where it means something: section icons, figures, alerts.
+ */
+
+.report-coursedash {
+    --cd-border: var(--bs-border-color, #dee2e6);
+    --cd-muted: var(--bs-secondary-color, #6a737b);
+    --cd-surface: var(--bs-body-bg, #fff);
+    --cd-soft: var(--bs-tertiary-bg, #f5f6f8);
+    --cd-radius: 0.5rem;
+    --cd-heat: 13, 148, 136;
+    --cd-ok: #16a34a;
+    --cd-late: #ea7317;
+    --cd-missing: #dc3545;
+}
+
+/* ------------------------------------------------------- Header banner. */
+.report-coursedash .cd-hero {
+    padding: 1.4rem 1.75rem;
+    margin-bottom: 1rem;
+    border-radius: 0.6rem;
+    color: #fff;
+    background: linear-gradient(90deg, #1f3864 0%, #2f5f8a 55%, #3f8fa3 100%);
+}
+.report-coursedash .cd-hero-teacher {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0.92;
+}
+.report-coursedash .cd-hero-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #fff;
+}
+.report-coursedash .cd-hero-meta {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #fff;
+}
+.report-coursedash .cd-hero-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #5c2b00;
+    background: #ffd54a;
+    text-decoration: none;
+}
+.report-coursedash .cd-hero-alert:hover,
+.report-coursedash .cd-hero-alert:focus-visible {
+    color: #5c2b00;
+    text-decoration: underline;
+}
+
+/* ----------------------------------------------------------------- Toolbar. */
+.report-coursedash .cd-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+.report-coursedash .cd-toolbar-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+.report-coursedash .cd-tool {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+.report-coursedash .cd-tool .form-select,
+.report-coursedash .cd-tool .custom-select,
+.report-coursedash .cd-tool .form-control {
+    width: auto;
+}
+.report-coursedash .cd-tool label {
+    font-weight: 600;
+}
+.report-coursedash .cd-custom {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.report-coursedash .cd-custom[hidden] {
+    display: none;
+}
+.report-coursedash .cd-groups .groupselector,
+.report-coursedash .cd-groups form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+.report-coursedash .cd-groups label {
+    margin: 0;
+}
+
+/* ------------------------------------------------------ Section navigation.
+ * Light but solid bar (never white on white when it sticks over the content).
+ * The active tab keeps the colour of the theme, with white text. */
+.report-coursedash .cd-nav {
+    position: sticky;
+    top: 60px;
+    z-index: 5;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    overflow: visible;
+    padding: 0.4rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #c9d3de;
+    border-bottom: 3px solid #1f3864;
+    border-radius: 0.5rem;
+    background: #e9eef5;
+    box-shadow: 0 3px 8px rgba(15, 30, 60, 0.12);
+}
+.report-coursedash .cd-nav .cd-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+    padding: 0.4rem 0.8rem;
+    white-space: nowrap;
+    font-weight: 600;
+}
+.report-coursedash .cd-nav .cd-nav-link:not(.active) {
+    color: #1f3864;
+    background: transparent;
+}
+.report-coursedash .cd-nav .cd-nav-link:not(.active):hover,
+.report-coursedash .cd-nav .cd-nav-link:not(.active):focus-visible {
+    background: #d9e1ec;
+}
+.report-coursedash .cd-nav .cd-nav-link.active,
+.report-coursedash .cd-nav .cd-nav-link.active:hover,
+.report-coursedash .cd-nav .cd-nav-link.active:focus-visible {
+    color: #fff !important;
+}
+.report-coursedash .cd-nav-num {
+    width: 1.4rem;
+    height: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cd-c);
+}
+.report-coursedash .cd-nav-link.active .cd-nav-num {
+    color: var(--cd-c);
+    background: #fff;
+}
+.report-coursedash .cd-nav .badge {
+    color: #fff !important;
+    background: #d4141c !important;
+}
+.report-coursedash .cd-nav-link.active .badge {
+    color: #d4141c !important;
+    background: #fff !important;
+}
+
+/* ------------------------------------------------- Sections (report style). */
+.report-coursedash .cd-section {
+    position: relative;
+    margin-bottom: 2.25rem;
+    scroll-margin-top: 120px;
+}
+.report-coursedash .cd-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 3px solid var(--cd-c);
+}
+.report-coursedash .cd-section-num {
+    flex: 0 0 2.1rem;
+    height: 2.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cd-c);
+}
+.report-coursedash .cd-section-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1f3864;
+}
+.report-coursedash .cd-section-desc {
+    margin: 0 0 1rem;
+    padding-left: 0.75rem;
+    max-width: 90ch;
+    border-left: 3px solid #5b7fa6;
+    font-size: 0.875rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-badge {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: #fff;
+    background: var(--cd-c);
+}
+
+/* ------------------------------------------------------------- Indicators. */
+.report-coursedash .cd-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+.report-coursedash .cd-kpi {
+    position: relative;
+    padding: 0.9rem 1rem 1rem;
+    border-top: 4px solid var(--cd-accent);
+    border-radius: 0.35rem;
+    background: #f2f5f9;
+}
+.report-coursedash .cd-kpi-icon {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.9rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    color: #fff;
+    background: var(--cd-accent);
+}
+.report-coursedash .cd-kpi-value {
+    padding-right: 2.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cd-accent);
+    font-variant-numeric: tabular-nums;
+}
+.report-coursedash .cd-kpi-label {
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1f3864;
+}
+.report-coursedash .cd-kpi-help {
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-kpi-bar {
+    height: 0.4rem;
+    margin-top: 0.65rem;
+    border-radius: 0.2rem;
+    background: #dde4ec;
+    overflow: hidden;
+}
+.report-coursedash .cd-kpi-bar span {
+    display: block;
+    height: 100%;
+    background: var(--cd-accent);
+}
+
+/* ------------------------------------------------- Boxes inside a section. */
+.report-coursedash .cd-chartbox {
+    min-width: 0;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+    border: 1px solid #c9d3de;
+    border-radius: 0.5rem;
+    background: var(--cd-surface);
+}
+.report-coursedash .cd-chartbox:last-child {
+    margin-bottom: 0;
+}
+.report-coursedash .cd-chart-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0b4f6c;
+}
+.report-coursedash .cd-canvas {
+    position: relative;
+    width: 100%;
+}
+.report-coursedash .cd-note {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-empty-state {
+    margin: 0;
+    font-style: italic;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-grid-2-1,
+.report-coursedash .cd-grid-1-1 {
+    display: grid;
+    gap: 1rem;
+}
+@media (min-width: 992px) {
+    .report-coursedash .cd-grid-2-1 {
+        grid-template-columns: 2fr 1fr;
+    }
+    .report-coursedash .cd-grid-1-1 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .report-coursedash .cd-grid-2-1 > .cd-chartbox,
+    .report-coursedash .cd-grid-1-1 > .cd-chartbox {
+        margin-bottom: 0;
+    }
+}
+.report-coursedash .cd-swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    vertical-align: -0.05rem;
+}
+
+/* -------------------------------------------- Split bars and engagement. */
+.report-coursedash .cd-split-bar {
+    display: flex;
+    gap: 2px;
+    height: 0.75rem;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    background: var(--cd-soft);
+}
+.report-coursedash .cd-split-bar-lg {
+    height: 1.1rem;
+}
+.report-coursedash .cd-split-bar span {
+    width: 0;
+    background: var(--cd-seg);
+}
+.report-coursedash .cd-split-bar span.is-unknown {
+    background: repeating-linear-gradient(45deg, #b9c1ca, #b9c1ca 4px, #d5dae0 4px, #d5dae0 8px);
+}
+.report-coursedash .cd-status {
+    margin-bottom: 1rem;
+}
+.report-coursedash .cd-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------- Girls / boys. */
+.report-coursedash .cd-gender {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #c9d3de;
+    border-radius: 0.5rem;
+}
+@media (min-width: 992px) {
+    .report-coursedash .cd-gender {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+    }
+}
+.report-coursedash .cd-gender-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.report-coursedash .cd-gender-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem;
+    border-top: 4px solid var(--cd-g);
+    border-radius: 0.35rem;
+    background: #f2f5f9;
+}
+.report-coursedash .cd-gender-tile > .fa {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    color: #fff;
+    background: var(--cd-g);
+}
+.report-coursedash .cd-gender-count {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cd-g);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.report-coursedash .cd-gender-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #1f3864;
+}
+.report-coursedash .cd-gender .cd-note {
+    margin: 0.5rem 0 0;
+}
+.report-coursedash .cd-compare th,
+.report-coursedash .cd-compare td {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------- Heatmap. */
+.report-coursedash .cd-heatmap-wrap {
+    overflow-x: auto;
+}
+.report-coursedash .cd-heatmap {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: separate;
+    border-spacing: 3px;
+}
+.report-coursedash .cd-heatmap th {
+    padding-right: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-heatmap td {
+    height: 1.4rem;
+    border-radius: 3px;
+    background: rgba(var(--cd-heat), calc(0.05 + var(--i) * 0.95));
+}
+.report-coursedash .cd-heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-heatmap-legend span {
+    width: 1rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    background: rgba(var(--cd-heat), var(--i));
+}
+
+/* ------------------------------------------------------- Lists and chips. */
+.report-coursedash .cd-resource-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--cd-border);
+}
+.report-coursedash .cd-resource-list li:last-child {
+    border-bottom: 0;
+}
+.report-coursedash .cd-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+}
+.report-coursedash .cd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--cd-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--bs-body-color, #1d2125);
+    text-decoration: none;
+}
+.report-coursedash .cd-chip:hover,
+.report-coursedash .cd-chip:focus-visible {
+    background: var(--cd-soft);
+    text-decoration: none;
+}
+.report-coursedash .cd-chip-count {
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cd-missing);
+}
+
+/* -------------------------------------------------------------- Rankings. */
+.report-coursedash .cd-ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--cd-border);
+}
+.report-coursedash .cd-ranking-item:last-child {
+    border-bottom: 0;
+}
+.report-coursedash .cd-rank {
+    flex: 0 0 1.9rem;
+    height: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cd-muted);
+    background: var(--cd-soft);
+}
+.report-coursedash .cd-rank-1,
+.report-coursedash .cd-rank-2,
+.report-coursedash .cd-rank-3 {
+    color: #fff;
+}
+.report-coursedash .cd-rank-1 {
+    background: #c9a227;
+}
+.report-coursedash .cd-rank-2 {
+    background: #8f99a3;
+}
+.report-coursedash .cd-rank-3 {
+    background: #a8693d;
+}
+.report-coursedash .cd-ranking-body {
+    flex: 1;
+    min-width: 0;
+}
+.report-coursedash .cd-ranking-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.report-coursedash .cd-ranking-main {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.report-coursedash .cd-ranking-bar {
+    height: 0.3rem;
+    margin: 0.3rem 0 0.15rem;
+    border-radius: 0.15rem;
+    background: var(--cd-soft);
+    overflow: hidden;
+}
+.report-coursedash .cd-ranking-bar span {
+    display: block;
+    height: 100%;
+}
+.report-coursedash .cd-ranking-active .cd-ranking-bar span {
+    background: #0d9488;
+}
+.report-coursedash .cd-ranking-grades .cd-ranking-bar span {
+    background: #db2777;
+}
+.report-coursedash .cd-ranking-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+}
+.report-coursedash .cd-ranking-detail {
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-earned {
+    display: inline-flex;
+    gap: 0.2rem;
+}
+.report-coursedash .cd-earned-img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+.report-coursedash .cd-reward-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.report-coursedash .cd-reward-btn .fa {
+    color: #c9a227;
+}
+@media (max-width: 575px) {
+    .report-coursedash .cd-reward-label {
+        display: none;
+    }
+}
+.report-coursedash .cd-rewards-link {
+    margin: 0.75rem 0 0;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------ To grade. */
+.report-coursedash .cd-hero-alert,
+.report-coursedash .cd-queue-age {
+    font-variant-numeric: tabular-nums;
+}
+.report-coursedash .cd-queue {
+    display: grid;
+    gap: 0.5rem;
+}
+.report-coursedash .cd-queue-item {
+    --cd-u: var(--cd-ok);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--cd-border);
+    border-left: 4px solid var(--cd-u);
+    border-radius: var(--cd-radius);
+}
+.report-coursedash .cd-queue-item.is-warn {
+    --cd-u: var(--cd-late);
+}
+.report-coursedash .cd-queue-item.is-late {
+    --cd-u: var(--cd-missing);
+}
+.report-coursedash .cd-queue-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+.report-coursedash .cd-queue-body {
+    flex: 1;
+    min-width: 220px;
+}
+.report-coursedash .cd-queue-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.report-coursedash .cd-queue-type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-queue-meta,
+.report-coursedash .cd-queue-students {
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-queue-age {
+    font-weight: 600;
+    color: var(--cd-u);
+}
+.report-coursedash .cd-queue-count {
+    min-width: 2rem;
+    font-size: 0.9rem;
+    color: #fff;
+    background: var(--cd-u);
+}
+
+/* ---------------------------------------------------- Students to follow. */
+.report-coursedash .cd-attention {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 0.5rem;
+}
+.report-coursedash .cd-attention-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--cd-border);
+    border-left: 4px solid var(--cd-late);
+    border-radius: var(--cd-radius);
+}
+.report-coursedash .cd-attention-item.is-critical {
+    border-left-color: var(--cd-missing);
+}
+.report-coursedash .cd-attention-body {
+    flex: 1;
+    min-width: 0;
+}
+.report-coursedash .cd-risk {
+    display: inline-block;
+    margin: 0.2rem 0.3rem 0 0;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: var(--cd-soft);
+}
+
+/* ---------------------------------------------------------- Details table. */
+.report-coursedash .cd-table-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.report-coursedash .cd-search {
+    max-width: 260px;
+}
+.report-coursedash .cd-table th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.report-coursedash .cd-table th[aria-sort="ascending"]::after {
+    content: " ▲";
+    font-size: 0.6rem;
+}
+.report-coursedash .cd-table th[aria-sort="descending"]::after {
+    content: " ▼";
+    font-size: 0.6rem;
+}
+.report-coursedash .cd-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+.report-coursedash .cd-status-never {
+    color: var(--cd-missing);
+}
+.report-coursedash .cd-status-inactive {
+    color: var(--cd-late);
+}
+.report-coursedash .cd-progress {
+    width: 90px;
+    height: 0.4rem;
+    border-radius: 0.2rem;
+    background: var(--cd-soft);
+    overflow: hidden;
+}
+.report-coursedash .cd-progress span {
+    display: block;
+    height: 100%;
+    background: #7c3aed;
+}
+.report-coursedash .cd-dot {
+    display: inline-block;
+    min-width: 1.3rem;
+    padding: 0 0.3rem;
+    margin-left: 0.2rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    text-align: center;
+    color: #fff;
+}
+.report-coursedash .cd-dot-late {
+    background: var(--cd-late);
+}
+.report-coursedash .cd-dot-missing {
+    background: var(--cd-missing);
+}
+.report-coursedash .cd-level {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+.report-coursedash .cd-level-ok {
+    color: var(--cd-ok);
+}
+.report-coursedash .cd-level-watch {
+    color: #b45309;
+}
+.report-coursedash .cd-level-alert {
+    color: #fff;
+    background: var(--cd-missing);
+    border-color: var(--cd-missing);
+}
+
+/* ---------------------------------------------------------- Reward window. */
+.report-coursedash .cd-dialog {
+    width: min(520px, 92vw);
+    padding: 1.25rem;
+    border: 1px solid var(--cd-border);
+    border-radius: var(--cd-radius);
+    color: var(--bs-body-color, #1d2125);
+    background: var(--cd-surface);
+}
+.report-coursedash .cd-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+.report-coursedash .cd-dialog-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.report-coursedash .cd-reward-preview {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: var(--cd-radius);
+    background: var(--cd-soft);
+}
+.report-coursedash .cd-dialog-field {
+    display: block;
+    margin: 0 0 0.75rem;
+}
+.report-coursedash .cd-dialog-field > span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+.report-coursedash .cd-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------ Rewards page. */
+.cd-rewards-page .cd-reward-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+.cd-rewards-page .cd-reward-card {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--cd-border);
+    border-radius: var(--cd-radius);
+    background: var(--cd-surface);
+}
+.cd-rewards-page .cd-reward-card-img {
+    flex: 0 0 80px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+.cd-rewards-page .cd-reward-card-title {
+    margin-bottom: 0.3rem;
+    padding-right: 1.5rem;
+    font-size: 1.1rem;
+}
+.cd-rewards-page .cd-reward-card-message {
+    margin: 0.4rem 0;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--cd-border);
+    font-style: italic;
+    white-space: pre-line;
+}
+.cd-rewards-page .cd-reward-delete {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+}
+
+/* ------------------------------------------------------------ Small screens. */
+@media (max-width: 575px) {
+    .report-coursedash .cd-toolbar,
+    .report-coursedash .cd-toolbar-end,
+    .report-coursedash .cd-tool {
+        width: 100%;
+    }
+    .report-coursedash .cd-toolbar-end {
+        margin-left: 0;
+    }
+    .report-coursedash .cd-tool .form-select,
+    .report-coursedash .cd-tool .custom-select {
+        flex: 1;
+        min-width: 0;
+    }
+    .report-coursedash .cd-toolbar-end > .btn {
+        flex: 1;
+    }
+    .report-coursedash .cd-hero {
+        padding: 1.1rem 1.2rem;
+    }
+    .report-coursedash .cd-hero-title {
+        font-size: 1.45rem;
+    }
+}
+
+/* ---------------------------------------------- Bars grow when revealed. */
+@media (prefers-reduced-motion: no-preference) {
+    .report-coursedash .cd-split-bar span,
+    .report-coursedash .cd-kpi-bar span,
+    .report-coursedash .cd-ranking-bar span {
+        transition: width 0.8s ease-out;
+    }
+}
+
+/* ------------------------------------------------------------------ Print. */
+.report-coursedash .cd-print-header {
+    display: none;
+}
+/* Clean page built by the "Print" button: only the report. */
+.cd-print-body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+}
+.cd-print-body .report-coursedash .cd-print-header {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: #666;
+}
+.cd-print-body .report-coursedash .cd-canvas {
+    height: auto !important;
+}
+.cd-print-body .report-coursedash .cd-chart-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.cd-print-body .report-coursedash .cd-hero {
+    padding: 0 0 0.75rem;
+    color: #1f3864;
+    background: none;
+    border-bottom: 3px solid #1f3864;
+    border-radius: 0;
+}
+.cd-print-body .report-coursedash .cd-hero-title,
+.cd-print-body .report-coursedash .cd-hero-meta {
+    color: #1f3864;
+}
+.cd-print-body .report-coursedash .cd-hero-alert {
+    display: none;
+}
+@media print {
+    /* Fallback for the browser's own print command (scoped to this page). */
+    body#page-report-coursedash-index nav.navbar,
+    body#page-report-coursedash-index .drawer,
+    body#page-report-coursedash-index .drawer-toggles,
+    body#page-report-coursedash-index .secondary-navigation,
+    body#page-report-coursedash-index #page-header,
+    body#page-report-coursedash-index #page-footer,
+    body#page-report-coursedash-index .btn-footer-popover,
+    body#page-report-coursedash-index .footer-popover,
+    body#page-report-coursedash-index #goto-top-link,
+    body#page-report-coursedash-index .report-coursedash .cd-toolbar,
+    body#page-report-coursedash-index .report-coursedash .cd-nav,
+    body#page-report-coursedash-index .report-coursedash .cd-table-tools,
+    body#page-report-coursedash-index .report-coursedash .btn,
+    body#page-report-coursedash-index .report-coursedash .cd-table th:last-child,
+    body#page-report-coursedash-index .report-coursedash .cd-table td:last-child {
+        display: none !important;
+    }
+    body#page-report-coursedash-index #page,
+    body#page-report-coursedash-index #page.drawers,
+    body#page-report-coursedash-index #topofscroll,
+    body#page-report-coursedash-index .main-inner {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        overflow: visible !important;
+    }
+    .report-coursedash,
+    .report-coursedash * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .report-coursedash .cd-section {
+        break-inside: auto;
+    }
+    .report-coursedash .cd-section-header {
+        break-after: avoid;
+    }
+    .report-coursedash .cd-kpi,
+    .report-coursedash .cd-chartbox,
+    .report-coursedash .cd-gender,
+    .report-coursedash .cd-attention-item,
+    .report-coursedash .cd-ranking-item,
+    .report-coursedash .cd-queue-item,
+    .report-coursedash .cd-table tr {
+        break-inside: avoid;
+    }
+    .report-coursedash .cd-kpis {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .report-coursedash .cd-grid-2-1,
+    .report-coursedash .cd-grid-1-1,
+    .report-coursedash .cd-gender {
+        grid-template-columns: 1fr;
+    }
+    .report-coursedash .cd-reward-btn,
+    .report-coursedash .cd-rewards-link,
+    .report-coursedash .cd-dialog {
+        display: none !important;
+    }
+    .report-coursedash .cd-split-bar span,
+    .report-coursedash .cd-kpi-bar span,
+    .report-coursedash .cd-ranking-bar span {
+        transition: none !important;
+    }
+}
+
+/* ------------------------------------------- Tables: navy header, stripes. */
+.report-coursedash .cd-table thead th,
+.report-coursedash .cd-compare thead th {
+    padding: 0.6rem 0.65rem;
+    vertical-align: middle;
+    font-weight: 700;
+    color: #fff;
+    background: #1f3864;
+    border-color: #2b4a7e;
+}
+.report-coursedash .cd-table tbody tr:nth-child(even) > *,
+.report-coursedash .cd-compare tbody tr:nth-child(even) > * {
+    background: #f2f5f9;
+}
+.report-coursedash .cd-compare tbody th {
+    color: #1f3864;
+}
+
+/* -------------------------------------------- Lists: titles and urgency. */
+.report-coursedash .cd-queue-top strong,
+.report-coursedash .cd-attention-body strong,
+.report-coursedash .cd-ranking-line strong {
+    color: #1f3864;
+}
+.report-coursedash .cd-queue-type {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cd-c);
+}
+.report-coursedash .cd-queue-item,
+.report-coursedash .cd-attention-item {
+    background: var(--cd-surface);
+}
+
+/* ------------------------------------------- Student ranking page. */
+.report-coursedash .cd-ranking-item.is-me {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    border-radius: 0.4rem;
+    background: var(--cd-soft);
+}
+.report-coursedash .cd-ranking-admin,
+.report-coursedash .cd-ranking-me {
+    margin-bottom: 1rem;
+}
+
+/* =====================================================================================
+ * Student dashboard ("My dashboard") – its own look, unlike the teacher report:
+ * soft colours, rounded cards, progress ring, podium and trophy cabinet.
+ * ===================================================================================== */
+.sd-root {
+    --sd-ink: #1e1b4b;
+    --sd-muted: #6b7280;
+    --sd-bg: #f7f6ff;
+    --sd-card: #fff;
+    --sd-line: #ece9fb;
+    --sd-violet: #6d5ae6;
+    --sd-violet-soft: #ede9fe;
+    --sd-mint: #10b981;
+    --sd-mint-soft: #d1fae5;
+    --sd-coral: #f97362;
+    --sd-coral-soft: #ffe4de;
+    --sd-sun: #f5b301;
+    --sd-sun-soft: #fef3c7;
+    --sd-pink: #e8508e;
+    --sd-pink-soft: #fde2ee;
+    --sd-radius: 1.25rem;
+    --sd-shadow: 0 6px 24px rgba(76, 61, 196, 0.08);
+    margin: 0 -0.25rem;
+    padding: 1rem;
+    border-radius: 1.5rem;
+    color: var(--sd-ink);
+    background: var(--sd-bg);
+}
+.sd-root a {
+    color: var(--sd-violet);
+}
+.sd-root .sd-muted {
+    color: var(--sd-muted);
+}
+.sd-root .sd-small {
+    font-size: 0.85rem;
+}
+.sd-root .sd-card {
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    border-radius: var(--sd-radius);
+    background: var(--sd-card);
+    box-shadow: var(--sd-shadow);
+}
+.sd-root .sd-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--sd-ink);
+}
+.sd-root .sd-dot {
+    width: 2.1rem;
+    height: 2.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    font-size: 0.95rem;
+}
+.sd-root .sd-tone-violet { color: var(--sd-violet); background: var(--sd-violet-soft); }
+.sd-root .sd-tone-mint { color: #047857; background: var(--sd-mint-soft); }
+.sd-root .sd-tone-coral { color: #c2410c; background: var(--sd-coral-soft); }
+.sd-root .sd-tone-sun { color: #a16207; background: var(--sd-sun-soft); }
+.sd-root .sd-tone-pink { color: #be185d; background: var(--sd-pink-soft); }
+
+.sd-root .sd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fff !important;
+    background: var(--sd-violet);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.sd-root .sd-btn:hover,
+.sd-root .sd-btn:focus-visible {
+    background: #5643d6;
+    text-decoration: none;
+}
+.sd-root .sd-btn-sm {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+}
+.sd-root .sd-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.sd-root .sd-success {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    margin: 0.5rem 0;
+    border-radius: 0.9rem;
+    font-weight: 600;
+    color: #065f46;
+    background: var(--sd-mint-soft);
+}
+.sd-root .sd-staffbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: #3730a3;
+    background: #e0e7ff;
+}
+.sd-root .sd-staffbar a {
+    margin-left: auto;
+    font-weight: 700;
+}
+
+/* Profile card. */
+.sd-root .sd-hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    color: #fff;
+    background: linear-gradient(120deg, #7c5cff 0%, #5b8cff 55%, #30c5c0 100%);
+    box-shadow: 0 12px 32px rgba(91, 92, 255, 0.25);
+}
+.sd-root .sd-hero::before,
+.sd-root .sd-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+.sd-root .sd-hero::before {
+    width: 220px;
+    height: 220px;
+    top: -90px;
+    right: 18%;
+}
+.sd-root .sd-hero::after {
+    width: 140px;
+    height: 140px;
+    bottom: -70px;
+    left: 30%;
+}
+.sd-root .sd-hero-me {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    min-width: 0;
+}
+.sd-root .sd-avatar img {
+    width: 84px;
+    height: 84px;
+    border: 4px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+}
+.sd-root .sd-hero-course {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+}
+.sd-root .sd-hero-title {
+    margin: 0.1rem 0 0.4rem;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #fff;
+}
+.sd-root .sd-hero-motivation {
+    display: inline-block;
+    margin: 0;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.2);
+}
+.sd-root .sd-hero-badges {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.sd-root .sd-ring {
+    --sd-pct: 0;
+    width: 116px;
+    height: 116px;
+    padding: 9px;
+    border-radius: 50%;
+    background: conic-gradient(#fff calc(var(--sd-pct) * 1%), rgba(255, 255, 255, 0.25) 0);
+}
+.sd-root .sd-ring-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(40, 30, 120, 0.35);
+}
+.sd-root .sd-ring-inner strong {
+    font-size: 1.7rem;
+    line-height: 1;
+}
+.sd-root .sd-ring-inner small {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+.sd-root .sd-rankbadge {
+    min-width: 108px;
+    padding: 0.8rem 1rem;
+    border-radius: 1.1rem;
+    text-align: center;
+    color: var(--sd-ink);
+    background: #fff;
+}
+.sd-root .sd-rankbadge strong {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+.sd-root .sd-rankbadge-hash {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--sd-muted);
+}
+.sd-root .sd-rankbadge small {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    color: var(--sd-muted);
+}
+.sd-root .sd-rankbadge.is-gold { background: linear-gradient(160deg, #fff7d1, #ffd76a); }
+.sd-root .sd-rankbadge.is-silver { background: linear-gradient(160deg, #f6f8fb, #d5dce5); }
+.sd-root .sd-rankbadge.is-bronze { background: linear-gradient(160deg, #fff0e4, #f2bf93); }
+.sd-root .sd-rankbadge.is-none small { max-width: 9rem; }
+
+/* Quick stats. */
+.sd-root .sd-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+}
+.sd-root .sd-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--sd-radius);
+    background: var(--sd-card) !important;
+    box-shadow: var(--sd-shadow);
+}
+.sd-root .sd-stat-icon {
+    flex: 0 0 2.6rem;
+    height: 2.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    font-size: 1.1rem;
+}
+.sd-root .sd-tone-mint .sd-stat-icon { color: #047857; background: var(--sd-mint-soft); }
+.sd-root .sd-tone-coral .sd-stat-icon { color: #c2410c; background: var(--sd-coral-soft); }
+.sd-root .sd-tone-sun .sd-stat-icon { color: #a16207; background: var(--sd-sun-soft); }
+.sd-root .sd-tone-violet .sd-stat-icon { color: var(--sd-violet); background: var(--sd-violet-soft); }
+.sd-root .sd-stat-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--sd-ink);
+}
+.sd-root .sd-stat-value small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sd-muted);
+}
+.sd-root .sd-stat-label {
+    font-size: 0.8rem;
+    color: var(--sd-muted);
+}
+
+/* Two columns. */
+.sd-root .sd-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 1rem;
+}
+@media (min-width: 992px) {
+    .sd-root .sd-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+/* Mission. */
+.sd-root .sd-track {
+    height: 0.75rem;
+    margin-bottom: 0.4rem;
+    border-radius: 999px;
+    background: var(--sd-violet-soft);
+    overflow: hidden;
+}
+.sd-root .sd-track span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c5cff, #30c5c0);
+    transition: width 1s ease-out;
+}
+.sd-root .sd-steps {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: sdstep;
+}
+.sd-root .sd-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem 0.65rem 2.6rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--sd-line);
+    border-radius: 1rem;
+    counter-increment: sdstep;
+}
+.sd-root .sd-step::before {
+    content: counter(sdstep);
+    position: absolute;
+    left: 0.7rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--sd-violet);
+}
+.sd-root .sd-step.is-overdue {
+    border-color: #fecaca;
+    background: #fff5f5;
+}
+.sd-root .sd-step-icon {
+    width: 24px;
+    height: 24px;
+}
+.sd-root .sd-step-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.sd-root .sd-step-name {
+    font-weight: 700;
+    color: var(--sd-ink);
+}
+.sd-root .sd-step-body small {
+    display: block;
+    color: var(--sd-muted);
+}
+.sd-root .sd-step.is-overdue small {
+    color: #dc2626;
+}
+
+/* Podium. */
+.sd-root .sd-podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+.sd-root .sd-podium-place {
+    flex: 1 1 0;
+    max-width: 150px;
+    text-align: center;
+}
+.sd-root .sd-podium-avatar img,
+.sd-root .sd-podium-avatar .sd-anon {
+    width: 56px;
+    height: 56px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+.sd-root .sd-podium-avatar .sd-anon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--sd-muted);
+    background: #f1f1f6;
+}
+.sd-root .sd-place-1 .sd-podium-avatar img,
+.sd-root .sd-place-1 .sd-podium-avatar .sd-anon {
+    width: 68px;
+    height: 68px;
+    border-color: #ffd76a;
+}
+.sd-root .sd-podium-name {
+    margin-top: 0.35rem;
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sd-root .sd-podium-score {
+    font-size: 0.75rem;
+    color: var(--sd-muted);
+}
+.sd-root .sd-podium-step {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 0.4rem;
+    padding-top: 0.5rem;
+    border-radius: 0.9rem 0.9rem 0.3rem 0.3rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+.sd-root .sd-place-1 .sd-podium-step { height: 96px; background: linear-gradient(180deg, #ffd24d, #f5a800); }
+.sd-root .sd-place-2 .sd-podium-step { height: 70px; background: linear-gradient(180deg, #cfd8e3, #98a6b8); }
+.sd-root .sd-place-3 .sd-podium-step { height: 52px; background: linear-gradient(180deg, #f2b98a, #d27d43); }
+.sd-root .sd-podium-place.is-me .sd-podium-step {
+    box-shadow: 0 0 0 3px var(--sd-violet);
+}
+.sd-root .sd-me-tag {
+    display: inline-block;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--sd-violet);
+    vertical-align: middle;
+}
+.sd-root .sd-leaders {
+    margin: 0.4rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.sd-root .sd-leaders-me {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 2px dashed var(--sd-line);
+}
+.sd-root .sd-leader {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.35rem;
+    border-radius: 0.9rem;
+    background: #faf9ff;
+}
+.sd-root .sd-leader.is-me {
+    background: var(--sd-violet-soft);
+    box-shadow: inset 0 0 0 2px var(--sd-violet);
+}
+.sd-root .sd-leader-rank {
+    flex: 0 0 1.8rem;
+    height: 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.85rem;
+    background: #fff;
+}
+.sd-root .sd-leader-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+}
+.sd-root .sd-leader-score {
+    font-size: 0.8rem;
+    color: var(--sd-muted);
+    white-space: nowrap;
+}
+
+/* Assignments. */
+.sd-root .sd-homework-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sd-root .sd-hw {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 0.5rem;
+    border-radius: 1rem;
+    background: #fafafa;
+}
+.sd-root .sd-hw-flag {
+    flex: 0 0 0.45rem;
+    align-self: stretch;
+    border-radius: 999px;
+    background: #cbd5e1;
+}
+.sd-root .sd-hw-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.sd-root .sd-hw-body a {
+    font-weight: 700;
+    color: var(--sd-ink);
+}
+.sd-root .sd-hw-body small {
+    display: block;
+    color: var(--sd-muted);
+}
+.sd-root .sd-chip {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.sd-root .sd-hw.is-todo .sd-hw-flag { background: #60a5fa; }
+.sd-root .sd-hw.is-todo .sd-chip { color: #1d4ed8; background: #dbeafe; }
+.sd-root .sd-hw.is-soon .sd-hw-body small { font-weight: 700; color: #c2410c; }
+.sd-root .sd-hw.is-missing { background: #fff5f5; }
+.sd-root .sd-hw.is-missing .sd-hw-flag { background: #ef4444; }
+.sd-root .sd-hw.is-missing .sd-chip { color: #fff; background: #ef4444; }
+.sd-root .sd-hw.is-ontime .sd-hw-flag { background: var(--sd-mint); }
+.sd-root .sd-hw.is-ontime .sd-chip { color: #047857; background: var(--sd-mint-soft); }
+.sd-root .sd-hw.is-late .sd-hw-flag { background: #f59e0b; }
+.sd-root .sd-hw.is-late .sd-chip { color: #92400e; background: var(--sd-sun-soft); }
+
+/* My week. */
+.sd-root .sd-minis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+.sd-root .sd-minis li {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.9rem;
+    background: #f3fbf8;
+}
+.sd-root .sd-minis strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #047857;
+}
+.sd-root .sd-minis span {
+    font-size: 0.75rem;
+    color: var(--sd-muted);
+}
+.sd-root .sd-canvas {
+    position: relative;
+    width: 100%;
+    color: var(--sd-muted);
+}
+
+/* Trophy cabinet. */
+.sd-root .sd-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sd-root .sd-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1rem 0.75rem;
+    border-radius: 1.1rem;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, #fdf2f8 100%);
+    box-shadow: inset 0 0 0 1px var(--sd-pink-soft);
+}
+.sd-root .sd-badge img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+.sd-root .sd-badge.is-earned img {
+    animation: sd-pop 0.6s ease-out both;
+}
+.sd-root .sd-badge strong {
+    font-size: 0.85rem;
+    line-height: 1.25;
+}
+.sd-root .sd-badge small {
+    font-size: 0.72rem;
+    color: var(--sd-muted);
+}
+.sd-root .sd-badge.is-locked {
+    background: #f6f6f8;
+    box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+.sd-root .sd-badge.is-locked img {
+    filter: grayscale(1);
+    opacity: 0.4;
+}
+.sd-root .sd-badge.is-locked strong {
+    color: var(--sd-muted);
+}
+.sd-root .sd-rules {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    background: #faf9ff;
+}
+.sd-root .sd-rules summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+.sd-root .sd-rules ul {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
+}
+@keyframes sd-pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sd-root .sd-badge.is-earned img { animation: none; }
+    .sd-root .sd-track span { transition: none; }
+}
+@media (max-width: 575.98px) {
+    .sd-root {
+        margin: 0;
+        padding: 0.6rem;
+    }
+    .sd-root .sd-hero {
+        padding: 1.2rem;
+    }
+    .sd-root .sd-hero-title {
+        font-size: 1.5rem;
+    }
+    .sd-root .sd-hero-badges {
+        width: 100%;
+        justify-content: space-around;
+    }
+    .sd-root .sd-step {
+        flex-wrap: wrap;
+    }
+    .sd-root .sd-stat {
+        padding: 0.7rem;
+        gap: 0.6rem;
+    }
+    .sd-root .sd-stat-icon {
+        flex-basis: 2.1rem;
+        height: 2.1rem;
+    }
+}
+
+/* ------------------------------------------- Pages, selection, message. */
+.report-coursedash .cd-perpage {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0 auto;
+    font-size: 0.875rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-perpage .form-select,
+.report-coursedash .cd-perpage .custom-select {
+    width: auto;
+}
+.report-coursedash .cd-check {
+    width: 2.5rem;
+    text-align: center;
+}
+.report-coursedash .cd-table tr:has([data-cd-check]:checked) > * {
+    background: #e3eef6;
+}
+.report-coursedash .cd-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.85rem;
+}
+.report-coursedash .cd-pages-info {
+    font-size: 0.875rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-pages-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.report-coursedash .cd-pages-num {
+    font-weight: 600;
+    color: #1f3864;
+}
+.report-coursedash .cd-compose {
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #c9d3de;
+    border-top: 4px solid var(--cd-c);
+    border-radius: 0.5rem;
+    background: #f2f5f9;
+}
+.report-coursedash .cd-compose-to {
+    margin-bottom: 0.4rem;
+}
+.report-coursedash .cd-compose-all {
+    margin-bottom: 0.75rem;
+}
+.report-coursedash .cd-compose-field {
+    display: block;
+    margin: 0 0 0.75rem;
+}
+.report-coursedash .cd-compose-field > span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: #1f3864;
+}
+@media print {
+    .report-coursedash .cd-compose,
+    .report-coursedash .cd-pages,
+    .report-coursedash .cd-perpage,
+    .report-coursedash .cd-check {
+        display: none !important;
+    }
+}
+
+/* ---------------------------------------- Messages sent: column and window. */
+.report-coursedash .cd-msg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: transparent;
+    cursor: pointer;
+}
+.report-coursedash .cd-msg-read {
+    color: #16a34a;
+}
+.report-coursedash .cd-msg-unread {
+    color: #b45309;
+}
+.report-coursedash .cd-msg-failed {
+    color: #dc3545;
+}
+.report-coursedash .cd-msg:hover,
+.report-coursedash .cd-msg:focus-visible {
+    background: #f2f5f9;
+}
+.report-coursedash .cd-msg-dialog {
+    width: min(640px, 94vw);
+}
+.report-coursedash .cd-msg-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0;
+}
+.report-coursedash .cd-msg-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--cd-border);
+}
+.report-coursedash .cd-msg-item:last-child {
+    border-bottom: 0;
+}
+.report-coursedash .cd-msg-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--cd-muted);
+}
+.report-coursedash .cd-msg-state {
+    font-weight: 700;
+}
+.report-coursedash .cd-msg-state.cd-msg-read {
+    color: #16a34a;
+}
+.report-coursedash .cd-msg-state.cd-msg-unread {
+    color: #b45309;
+}
+.report-coursedash .cd-msg-state.cd-msg-failed {
+    color: #dc3545;
+}
+.report-coursedash .cd-msg-subject {
+    display: block;
+    color: #1f3864;
+}
+.report-coursedash .cd-msg-body {
+    margin: 0.25rem 0;
+    white-space: pre-line;
+}
+.report-coursedash .cd-msg-from {
+    color: var(--cd-muted);
+}
+@media print {
+    .report-coursedash .cd-msg-dialog {
+        display: none !important;
+    }
+}
