@@ -27,5 +27,5 @@ $plugin->component = 'report_coursedash';
 $plugin->version   = 2026122701;
 $plugin->requires  = 2025041400; // Moodle 5.0 minimum.
 $plugin->supported = [500, 502];
-$plugin->maturity  = MATURITY_ALPHA;
+$plugin->maturity  = MATURITY_STABLE;
 $plugin->release   = '0.16.1 (PédaPilot)';
